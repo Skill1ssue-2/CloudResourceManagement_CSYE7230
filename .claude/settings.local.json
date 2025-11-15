@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(dir:*)",
+      "Bash(move Resource.java old_visual_paradigm_backup )",
+      "Bash(move ComputeInstance.java old_visual_paradigm_backup )",
+      "Bash(move Container.java old_visual_paradigm_backup )",
+      "Bash(move Database.java old_visual_paradigm_backup )",
+      "Bash(move:*)",
+      "Bash(mvn clean compile:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:diagram="http://www.eclipse.org/sirius/diagram/1.1.0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:style="http://www.eclipse.org/sirius/diagram/description/style/1.1.0" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" xsi:schemaLocation="http://www.eclipse.org/sirius/description/1.1.0 http://www.eclipse.org/sirius/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/style/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/style">
+  <viewpoint:DAnalysis uid="_bKBgwMH6EfC_7uuzz9mlfQ" selectedViews="_bKlhcMH6EfC_7uuzz9mlfQ" version="15.4.1.202403191723">
+    <semanticResources>cloudResourceManagement.ecore</semanticResources>
+    <semanticResources>cloudResourceManagement.genmodel</semanticResources>
+    <ownedViews xmi:type="viewpoint:DView" uid="_bKlhcMH6EfC_7uuzz9mlfQ">
+      <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_bK7fsMH6EfC_7uuzz9mlfQ" name="cloudResourceManagement" repPath="#_bK2nMMH6EfC_7uuzz9mlfQ" changeId="1763194214195">
+        <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
+        <target xmi:type="ecore:EPackage" href="cloudResourceManagement.ecore#/"/>
+      </ownedRepresentationDescriptors>
+    </ownedViews>
+  </viewpoint:DAnalysis>
+  <diagram:DSemanticDiagram uid="_bK2nMMH6EfC_7uuzz9mlfQ">
+    <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_bLEpoMH6EfC_7uuzz9mlfQ" source="GMF_DIAGRAMS">
+      <data xmi:type="notation:Diagram" xmi:id="_bLEpocH6EfC_7uuzz9mlfQ" type="Sirius" element="_bK2nMMH6EfC_7uuzz9mlfQ" measurementUnit="Pixel">
+        <children xmi:type="notation:Node" xmi:id="_g5PtYMH6EfC_7uuzz9mlfQ" type="2001" element="_g5HKgMH6EfC_7uuzz9mlfQ">
+          <children xmi:type="notation:Node" xmi:id="_g5RikMH6EfC_7uuzz9mlfQ" type="5002">
+            <layoutConstraint xmi:type="notation:Location" xmi:id="_g5RikcH6EfC_7uuzz9mlfQ" y="5"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_g74xsMH6EfC_7uuzz9mlfQ" type="3005" element="_g5KN0MH6EfC_7uuzz9mlfQ">
+            <styles xmi:type="notation:ShapeStyle" xmi:id="_g74xscH6EfC_7uuzz9mlfQ" fontName="Segoe UI"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_g74xssH6EfC_7uuzz9mlfQ"/>
+          </children>
+          <styles xmi:type="notation:ShapeStyle" xmi:id="_g5PtYcH6EfC_7uuzz9mlfQ" fontName="Segoe UI" fontHeight="8"/>
+          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_g5PtYsH6EfC_7uuzz9mlfQ" width="500" height="90"/>
+        </children>
+        <styles xmi:type="notation:DiagramStyle" xmi:id="_bLEposH6EfC_7uuzz9mlfQ"/>
+      </data>
+    </ownedAnnotationEntries>
+    <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_bLKJMMH6EfC_7uuzz9mlfQ" source="DANNOTATION_CUSTOMIZATION_KEY">
+      <data xmi:type="diagram:ComputedStyleDescriptionRegistry" uid="_bLKJMcH6EfC_7uuzz9mlfQ"/>
+    </ownedAnnotationEntries>
+    <ownedDiagramElements xmi:type="diagram:DNode" uid="_g5HKgMH6EfC_7uuzz9mlfQ" width="-1" height="-1">
+      <target xmi:type="ecore:EPackage" href="cloudResourceManagement.ecore#/"/>
+      <semanticElements xmi:type="ecore:EPackage" href="cloudResourceManagement.ecore#/"/>
+      <ownedStyle xmi:type="diagram:WorkspaceImage" uid="_g5KN0MH6EfC_7uuzz9mlfQ" showIcon="false" labelPosition="node" workspacePath="/org.eclipse.emf.ecoretools.design/icons/full/back/empty.svg">
+        <description xmi:type="style:WorkspaceImageDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@nodeMappings[name='Empty%20Diagram']/@style"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer/@nodeMappings[name='Empty%20Diagram']"/>
+    </ownedDiagramElements>
+    <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
+    <filterVariableHistory xmi:type="diagram:FilterVariableHistory" uid="_bK5qgMH6EfC_7uuzz9mlfQ"/>
+    <activatedLayers xmi:type="description_1:Layer" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer"/>
+    <activatedLayers xmi:type="description_1:AdditionalLayer" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@additionalLayers[name='Package']"/>
+    <activatedLayers xmi:type="description_1:AdditionalLayer" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@additionalLayers[name='Validation']"/>
+    <target xmi:type="ecore:EPackage" href="cloudResourceManagement.ecore#/"/>
+  </diagram:DSemanticDiagram>
+</xmi:XMI>

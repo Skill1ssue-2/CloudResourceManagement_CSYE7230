@@ -1,0 +1,27 @@
+%start ComputeInstanceFSM::PENDING
+%class ComputeInstance
+
+%map ComputeInstanceFSM
+%%
+PENDING
+{
+	provision()[resourcesAvailable && networkAttached]	RUNNING	{}
+}
+
+RUNNING
+{
+	stop()	STOPPED	{}
+	forceTerminate()	TERMINATED	{}
+}
+
+STOPPED
+{
+	start()	RUNNING	{}
+	terminate()[noActiveVolumes]	TERMINATED	{}
+}
+
+TERMINATED
+{
+}
+
+%%

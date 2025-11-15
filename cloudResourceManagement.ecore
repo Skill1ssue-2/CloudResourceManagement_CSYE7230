@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="cloudmgmt" nsURI="http://cloudmgmt/1.0" nsPrefix="cloudmgmt">
+    
+  <!-- Enumerations -->
+  <eClassifiers xsi:type="ecore:EEnum" name="ResourceState">
+    <eLiterals name="PENDING" value="0"/>
+    <eLiterals name="RUNNING" value="1"/>
+    <eLiterals name="STOPPED" value="2"/>
+    <eLiterals name="TERMINATED" value="3"/>
+  </eClassifiers>
+  
+  <eClassifiers xsi:type="ecore:EEnum" name="VolumeType">
+    <eLiterals name="SSD" value="0"/>
+    <eLiterals name="HDD" value="1"/>
+  </eClassifiers>
+  
+  <eClassifiers xsi:type="ecore:EEnum" name="DatabaseEngine">
+    <eLiterals name="MYSQL" value="0"/>
+    <eLiterals name="POSTGRES" value="1"/>
+    <eLiterals name="MONGODB" value="2"/>
+  </eClassifiers>
+  
+  <eClassifiers xsi:type="ecore:EEnum" name="ResourceType">
+    <eLiterals name="COMPUTE_INSTANCE" value="0"/>
+    <eLiterals name="CONTAINER" value="1"/>
+    <eLiterals name="DATABASE" value="2"/>
+  </eClassifiers>
+  
+  <eClassifiers xsi:type="ecore:EEnum" name="ScalingDecision">
+    <eLiterals name="SCALE_UP" value="0"/>
+    <eLiterals name="SCALE_DOWN" value="1"/>
+    <eLiterals name="NO_ACTION" value="2"/>
+  </eClassifiers>
+
+  <!-- Abstract Resource Class with OCL -->
+  <eClassifiers xsi:type="ecore:EClass" name="Resource" abstract="true">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="validCostPerHour stateNotNull validResourceId uniqueResourceId maxVolumes"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL">
+      <details key="validCostPerHour" value="self.costPerHour >= 0.0"/>
+      <details key="stateNotNull" value="self.state &lt;> null"/>
+      <details key="validResourceId" value="self.resourceId &lt;> null and self.resourceId.size() > 0"/>
+      <details key="uniqueResourceId" value="Resource.allInstances()->forAll(r | r &lt;> self implies r.resourceId &lt;> self.resourceId)"/>
+      <details key="maxVolumes" value="self.volumes->size() &lt;= 8"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="resourceId" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="state" eType="#//ResourceState"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="costPerHour" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="volumes" upperBound="-1" eType="#//Volume"/>
+  </eClassifiers>
+
+  <!-- ComputeInstance with OCL -->
+  <eClassifiers xsi:type="ecore:EClass" name="ComputeInstance" eSuperTypes="#//Resource">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="validCPU validMemory runningRequiresResources terminatedNoVolumes"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL">
+      <details key="validCPU" value="self.cpu >= 1 and self.cpu &lt;= 96"/>
+      <details key="validMemory" value="self.memory >= 512 and self.memory mod 512 = 0"/>
+      <details key="runningRequiresResources" value="self.state = ResourceState::RUNNING implies (self.cpu > 0 and self.memory > 0)"/>
+      <details key="terminatedNoVolumes" value="self.state = ResourceState::TERMINATED implies self.volumes->isEmpty()"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cpu" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="memory" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="osType" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+
+  <!-- Container with OCL -->
+  <eClassifiers xsi:type="ecore:EClass" name="Container" eSuperTypes="#//Resource">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="validPort validMaxMemory validImage"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL">
+      <details key="validPort" value="self.port >= 1 and self.port &lt;= 65535"/>
+      <details key="validMaxMemory" value="self.maxMemory >= 128 and self.maxMemory &lt;= 8192"/>
+      <details key="validImage" value="self.image &lt;> null and self.image.size() > 0"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="image" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="port" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxMemory" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+
+  <!-- Database with OCL -->
+  <eClassifiers xsi:type="ecore:EClass" name="Database" eSuperTypes="#//Resource">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="validStorage validConnections engineNotNull"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL">
+      <details key="validStorage" value="self.storageGB >= 10 and self.storageGB &lt;= 10000"/>
+      <details key="validConnections" value="self.maxConnections >= 1 and self.maxConnections &lt;= 1000"/>
+      <details key="engineNotNull" value="self.engine &lt;> null"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="engine" eType="#//DatabaseEngine"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="storageGB" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxConnections" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+
+  <!-- ResourcePool with OCL -->
+  <eClassifiers xsi:type="ecore:EClass" name="ResourcePool">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="resourceLimit nonNegativeResources budgetPositive resourceCountMatch"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL">
+      <details key="resourceLimit" value="self.currentResources &lt;= self.maxResources"/>
+      <details key="nonNegativeResources" value="self.currentResources >= 0"/>
+      <details key="budgetPositive" value="self.budgetLimit > 0"/>
+      <details key="resourceCountMatch" value="self.currentResources = self.resources->size()"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="poolId" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxResources" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="currentResources" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="budgetLimit" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="resources" upperBound="-1" eType="#//Resource" containment="true"/>
+  </eClassifiers>
+
+  <!-- AutoScaler with OCL -->
+  <eClassifiers xsi:type="ecore:EClass" name="AutoScaler">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="validBounds maxInstanceLimit validTargetCPU hasResourcePool"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL">
+      <details key="validBounds" value="self.minInstances >= 1 and self.minInstances &lt;= self.maxInstances"/>
+      <details key="maxInstanceLimit" value="self.maxInstances &lt;= 100"/>
+      <details key="validTargetCPU" value="self.targetCPU >= 10 and self.targetCPU &lt;= 90"/>
+      <details key="hasResourcePool" value="self.resourcePool &lt;> null"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="minInstances" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxInstances" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="targetCPU" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="currentInstances" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="resourcePool" eType="#//ResourcePool"/>
+  </eClassifiers>
+
+  <!-- Volume with OCL -->
+  <eClassifiers xsi:type="ecore:EClass" name="Volume">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore">
+      <details key="constraints" value="validSize typeNotNull uniqueVolumeId"/>
+    </eAnnotations>
+    <eAnnotations source="http://www.eclipse.org/emf/2002/Ecore/OCL">
+      <details key="validSize" value="self.size >= 1 and self.size &lt;= 10240"/>
+      <details key="typeNotNull" value="self.type &lt;> null"/>
+      <details key="uniqueVolumeId" value="Volume.allInstances()->forAll(v | v &lt;> self implies v.volumeId &lt;> self.volumeId)"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="volumeId" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="size" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" eType="#//VolumeType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="attachedTo" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+
+  <!-- Simple Support Classes -->
+  <eClassifiers xsi:type="ecore:EClass" name="User">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="userId" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="email" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="resources" upperBound="-1" eType="#//Resource"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="ResourceSpec">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="resourceType" eType="#//ResourceType"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="cpu" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="memory" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="storageSize" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="CostCalculator">
+    <!-- Utility class, no constraints needed -->
+  </eClassifiers>
+  
+</ecore:EPackage>
