@@ -1,3 +1,5 @@
+package statemachine;
+
 import java.io.PrintStream;
 
 public final class ComputeInstanceContext
@@ -7,7 +9,7 @@ public final class ComputeInstanceContext
 // Member methods.
 //
 
-    public ComputeInstanceContext(ComputeInstance owner)
+    public ComputeInstanceContext(IComputeInstanceOwner owner)
     {
         super();
 
@@ -68,7 +70,7 @@ public final class ComputeInstanceContext
         return ((ComputeInstanceState) _state);
     }
 
-    protected ComputeInstance getOwner()
+    protected IComputeInstanceOwner getOwner()
     {
         return (_owner);
     }
@@ -77,7 +79,7 @@ public final class ComputeInstanceContext
 // Member data.
 //
 
-    transient private ComputeInstance _owner;
+    transient private IComputeInstanceOwner _owner;
 
 //---------------------------------------------------------------
 // Inner classes.
@@ -216,7 +218,7 @@ public final class ComputeInstanceContext
                     str.println("TRANSITION   : ComputeInstanceFSM.PENDING.provision()");
                 }
 
-                if (resourcesAvailable && networkAttached)
+                if (context.getOwner().resourcesAvailable() && context.getOwner().networkAttached())
                 {
 
                     (context.getState()).Exit(context);
@@ -327,7 +329,7 @@ public final class ComputeInstanceContext
                     str.println("TRANSITION   : ComputeInstanceFSM.STOPPED.terminate()");
                 }
 
-                if (noActiveVolumes)
+                if (context.getOwner().noActiveVolumes())
                 {
 
                     (context.getState()).Exit(context);

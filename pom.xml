@@ -22,12 +22,12 @@
     </properties>
 
     <dependencies>
-        <!-- EMF Core Dependencies -->
-        <dependency>
-            <groupId>org.eclipse.emf</groupId>
-            <artifactId>org.eclipse.emf.common</artifactId>
-            <version>${emf.version}</version>
-        </dependency>
+<!--        &lt;!&ndash; EMF Core Dependencies &ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>org.eclipse.emf</groupId>-->
+<!--            <artifactId>org.eclipse.emf.common</artifactId>-->
+<!--            <version>${emf.version}</version>-->
+<!--        </dependency>-->
 
         <dependency>
             <groupId>org.eclipse.emf</groupId>
@@ -41,25 +41,25 @@
             <version>${emf.version}</version>
         </dependency>
 
-        <!-- EMF Validation -->
-        <dependency>
-            <groupId>org.eclipse.emf.validation</groupId>
-            <artifactId>org.eclipse.emf.validation</artifactId>
-            <version>1.12.0</version>
-        </dependency>
+<!--        &lt;!&ndash; EMF Validation &ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>org.eclipse.emf.validation</groupId>-->
+<!--            <artifactId>org.eclipse.emf.validation</artifactId>-->
+<!--            <version>1.12.0</version>-->
+<!--        </dependency>-->
 
-        <!-- Eclipse OCL (Object Constraint Language) -->
-        <dependency>
-            <groupId>org.eclipse.ocl</groupId>
-            <artifactId>org.eclipse.ocl.ecore</artifactId>
-            <version>${ocl.version}</version>
-        </dependency>
+<!--        &lt;!&ndash; Eclipse OCL (Object Constraint Language) &ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>org.eclipse.ocl</groupId>-->
+<!--            <artifactId>org.eclipse.ocl.ecore</artifactId>-->
+<!--            <version>${ocl.version}</version>-->
+<!--        </dependency>-->
 
-        <dependency>
-            <groupId>org.eclipse.ocl</groupId>
-            <artifactId>org.eclipse.ocl.common</artifactId>
-            <version>${ocl.version}</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.eclipse.ocl</groupId>-->
+<!--            <artifactId>org.eclipse.ocl.common</artifactId>-->
+<!--            <version>${ocl.version}</version>-->
+<!--        </dependency>-->
 
         <!-- JUnit for Testing -->
         <dependency>
@@ -110,6 +110,8 @@
                     <excludes>
                         <exclude>old_visual_paradigm_backup/**</exclude>
                         <exclude>out/**</exclude>
+                        <exclude>statemachine/ComputeInstanceSample.java</exclude>
+                        <exclude>demo/CloudResourceDemo.java</exclude>
                     </excludes>
                 </configuration>
             </plugin>
@@ -127,13 +129,157 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>demo.CloudResourceDemo</mainClass>
+                            <mainClass>demo.SimpleDemo</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
             </plugin>
+
+            <!-- PMD Plugin - Code Smell Detection -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-pmd-plugin</artifactId>
+                <version>3.21.2</version>
+                <configuration>
+                    <targetJdk>17</targetJdk>
+                    <includeTests>false</includeTests>
+                    <rulesets>
+                        <ruleset>/rulesets/java/basic.xml</ruleset>
+                        <ruleset>/rulesets/java/unusedcode.xml</ruleset>
+                        <ruleset>/rulesets/java/design.xml</ruleset>
+                        <ruleset>/rulesets/java/codesize.xml</ruleset>
+                    </rulesets>
+                    <excludes>
+                        <exclude>**/old_visual_paradigm_backup/**</exclude>
+                        <exclude>**/CloudResourceManagementPackage.java</exclude>
+                    </excludes>
+                    <outputDirectory>${project.build.directory}/pmd</outputDirectory>
+                    <format>html</format>
+                    <linkXRef>false</linkXRef>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
+                            <goal>cpd-check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- SpotBugs Plugin - Bug Pattern Detection -->
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+                <version>4.8.2.0</version>
+                <configuration>
+                    <effort>Max</effort>
+                    <threshold>Low</threshold>
+                    <xmlOutput>true</xmlOutput>
+                    <htmlOutput>true</htmlOutput>
+                    <excludeFilterFile>spotbugs-exclude.xml</excludeFilterFile>
+                    <outputDirectory>${project.build.directory}/spotbugs</outputDirectory>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Checkstyle Plugin - Code Style Violations -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <version>3.3.1</version>
+                <configuration>
+                    <configLocation>google_checks.xml</configLocation>
+                    <includeTestSourceDirectory>false</includeTestSourceDirectory>
+                    <excludes>**/old_visual_paradigm_backup/**/*,**/CloudResourceManagementPackage.java,**/ComputeInstanceSample.java,**/demo/CloudResourceDemo.java</excludes>
+                    <outputDirectory>${project.build.directory}/checkstyle</outputDirectory>
+                    <consoleOutput>true</consoleOutput>
+                    <failsOnError>false</failsOnError>
+                    <violationSeverity>warning</violationSeverity>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- JaCoCo Plugin - Code Coverage -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.11</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Maven Site Plugin - Aggregate Reports -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-site-plugin</artifactId>
+                <version>3.12.1</version>
+            </plugin>
+
+            <!-- SonarQube Scanner -->
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>3.10.0.2594</version>
+            </plugin>
         </plugins>
     </build>
+
+    <reporting>
+        <plugins>
+            <!-- PMD Report -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-pmd-plugin</artifactId>
+                <version>3.21.2</version>
+            </plugin>
+
+            <!-- SpotBugs Report -->
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+                <version>4.8.2.0</version>
+            </plugin>
+
+            <!-- Checkstyle Report -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <version>3.3.1</version>
+            </plugin>
+
+            <!-- JaCoCo Report -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.11</version>
+            </plugin>
+        </plugins>
+    </reporting>
 
     <repositories>
         <!-- Maven Central has most dependencies -->

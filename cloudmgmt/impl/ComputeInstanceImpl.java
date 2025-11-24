@@ -12,7 +12,8 @@ import org.eclipse.emf.ecore.EClass;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
-import ComputeInstanceContext;
+import statemachine.ComputeInstanceContext;
+import statemachine.IComputeInstanceOwner;
 
 /**
  * <!-- begin-user-doc -->
@@ -29,7 +30,7 @@ import ComputeInstanceContext;
  *
  * @generated
  */
-public class ComputeInstanceImpl extends ResourceImpl implements ComputeInstance {
+public class ComputeInstanceImpl extends ResourceImpl implements ComputeInstance, IComputeInstanceOwner {
 	/**
 	 * The default value of the '{@link #getCpu() <em>Cpu</em>}' attribute.
 	 * <!-- begin-user-doc -->
