@@ -1,0 +1,44 @@
+# SonarQube Configuration for Cloud Resource Management System
+# Project Information
+sonar.projectKey=cloud-resource-management
+sonar.projectName=Cloud Resource Management System
+sonar.projectVersion=1.0-SNAPSHOT
+
+# Source directories - let Maven handle this
+# sonar.sources=cloudmgmt,statemachine,demo
+sonar.java.source=21
+
+# Compiled classes directory (for bytecode analysis)
+sonar.java.binaries=target/classes
+
+# Encoding
+sonar.sourceEncoding=UTF-8
+
+# Exclusions
+sonar.exclusions=**/old_visual_paradigm_backup/**,**/target/**,**/*.vpp,**/*.ecore,**/*.genmodel
+
+# Test source directory - let Maven handle this
+# sonar.tests=src/test/java
+# sonar.test.inclusions=**/*Test.java
+
+# Coverage (JaCoCo)
+sonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+sonar.java.coveragePlugin=jacoco
+
+# Analysis parameters
+sonar.verbose=false
+sonar.log.level=INFO
+
+# Language
+sonar.language=java
+
+# Issues
+sonar.issue.ignore.multicriteria=e1,e2
+
+# Ignore generated code warnings
+sonar.issue.ignore.multicriteria.e1.ruleKey=*
+sonar.issue.ignore.multicriteria.e1.resourceKey=**/*Impl.java
+
+# Ignore EMF generated package files
+sonar.issue.ignore.multicriteria.e2.ruleKey=*
+sonar.issue.ignore.multicriteria.e2.resourceKey=**/CloudResourceManagementPackage.java

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- Exclude old backup directory -->
+    <Match>
+        <Package name="~old_visual_paradigm_backup.*"/>
+    </Match>
+
+    <!-- Exclude EMF generated package file (lots of auto-generated code) -->
+    <Match>
+        <Class name="cloudmgmt.CloudResourceManagementPackage"/>
+    </Match>
+
+    <!-- Exclude EMF generated Factory implementations -->
+    <Match>
+        <Class name="~cloudmgmt\.impl\..*FactoryImpl"/>
+    </Match>
+
+    <!-- Exclude certain bugs in generated EMF code -->
+    <Match>
+        <Package name="~cloudmgmt\.impl.*"/>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+    </Match>
+</FindBugsFilter>
